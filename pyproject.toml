@@ -43,6 +43,7 @@ dev = [
     "pyrefly>=1.4.0",
     "types-seaborn>=0.13.2.20261006",
     "types-pyyaml>=6.0.12.20260906",
+    "playwright>=1.64.0",
 ]
 
 [tool.ruff]
