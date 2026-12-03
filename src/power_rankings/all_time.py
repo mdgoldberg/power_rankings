@@ -96,6 +96,24 @@ def main(
     if not summaries:
         cli_common.warn_and_exit("No summaries computed for the requested range.")
 
+    aggregated = aggregate_summaries(summaries, latest_names)
+
+    console = Console()
+    table = Table(show_header=True, header_style="bold")
+    for col in aggregated.columns:
+        table.add_column(col)
+    for row in aggregated.iter_rows(named=True):
+        table.add_row(*[str(row[col]) for col in aggregated.columns])
+
+    console.print()
+    console.print(table)
+    console.print()
+
+
+def aggregate_summaries(
+    summaries: list[pl.DataFrame],
+    latest_names: dict[str, str],
+) -> pl.DataFrame:
     stacked = pl.concat(summaries, how="diagonal_relaxed")
     aggregated = (
         stacked.group_by("team")
@@ -170,16 +188,7 @@ def main(
     )
     aggregated = order_summary_columns(aggregated)
 
-    console = Console()
-    table = Table(show_header=True, header_style="bold")
-    for col in aggregated.columns:
-        table.add_column(col)
-    for row in aggregated.iter_rows(named=True):
-        table.add_row(*[str(row[col]) for col in aggregated.columns])
-
-    console.print()
-    console.print(table)
-    console.print()
+    return aggregated
 
 
 def _season_path(
