@@ -129,6 +129,7 @@ def aggregate_summaries(
             Luck=pl.col("Luck").sum(),
             PF=pl.col("PF").sum(),
             PA=pl.col("PA").sum(),
+            Max=pl.col("Max").max(),
             Top1=pl.col("Top1").sum(),
             Bot1=pl.col("Bot1").sum(),
             **{"Faced-Bot1": pl.col("Faced-Bot1").sum()},
